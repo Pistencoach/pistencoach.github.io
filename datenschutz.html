@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Datenschutz – Pistencoach</title>
+  <title>Datenschutzerklärung – Pistencoach</title>
   <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -11,20 +11,86 @@
   <header class="hero">
     <div class="wrap">
       <div class="stripe"></div>
-      <h1 class="brand" style="font-size:clamp(34px,8vw,54px)">Datenschutz</h1>
+      <h1 class="brand" style="font-size:clamp(32px,8vw,52px)">Datenschutz&shy;erklärung</h1>
+      <p>Pistencoach – der AI-Assistent für Skilehrer</p>
     </div>
   </header>
+
   <main class="wrap">
-    <div class="card">
-      <h3 style="margin-top:0">Wird gerade finalisiert</h3>
-      <p style="margin-bottom:0">Die vollständige Datenschutzerklärung wird derzeit fertiggestellt und erscheint hier in Kürze. Bei Fragen zum Datenschutz erreichst du uns unter <strong>florian.mathias@rianthis.de</strong>.</p>
-    </div>
-    <p><a href="index.html">← Zurück</a></p>
+    <h2>1. Verantwortlicher</h2>
+    <p>
+      Florian Mathias<br />
+      Wendelinusstraße 20<br />
+      88427 Bad Schussenried, Deutschland<br />
+      E-Mail: <strong>florian.mathias@rianthis.de</strong>
+    </p>
+
+    <h2>2. Was Pistencoach ist</h2>
+    <p>Pistencoach ist eine App für Skilehrerinnen und Skilehrer. Sie beschreiben die Fahrweise eines Schülers (per Sprache oder Text) und erhalten wahrscheinliche Ursachen und Übungsvorschläge. Die App richtet sich an Erwachsene (Skilehrer); sie ist kein Angebot an Kinder.</p>
+
+    <h2>3. Welche Daten verarbeitet werden</h2>
+
+    <h3>a) Daten, die nur auf deinem Gerät bleiben</h3>
+    <ul>
+      <li><strong>Sprach-Transkripte</strong> deiner Beschreibungen: werden nur lokal auf dem Gerät gespeichert und nicht auf unsere Server hochgeladen.</li>
+      <li>App-Einstellungen (Gruppenprofil: Altersgruppe, Könnensstufe, Gelände).</li>
+    </ul>
+
+    <h3>b) Spracherkennung</h3>
+    <p>Die Umwandlung von Sprache in Text übernimmt die Spracherkennung des Betriebssystems (Apple bzw. Google). Dabei kann die Audioaufnahme – abhängig von den Geräteeinstellungen – an Server von Apple bzw. Google übertragen werden. Details regeln die Datenschutzhinweise des jeweiligen Anbieters. Die App speichert keine Audioaufnahmen.</p>
+
+    <h3>c) Verarbeitung der Beschreibung durch ein KI-Modell</h3>
+    <p>Der Text deiner Beschreibung (und dein gewähltes Gruppenprofil) wird zur Auswertung an unseren Server (Supabase Edge-Funktion) und von dort an die Claude-API von Anthropic übermittelt, um Ursachen und Übungsvorschläge zu erzeugen. <strong>Nenne in deinen Beschreibungen keine vollständigen Namen oder andere identifizierende Angaben zu Schülern</strong> – für die Diagnose genügt das Fahrbild. Wir speichern die Beschreibungen nicht auf unseren Servern. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der Kernfunktion).</p>
+
+    <h3>d) Konto und Synchronisation (optional)</h3>
+    <p>Wenn du dich anmeldest (Anmelde-Link per E-Mail), speichern wir bei unserem Auftragsverarbeiter Supabase:</p>
+    <ul>
+      <li>deine <strong>E-Mail-Adresse</strong> (für den Login),</li>
+      <li>deine <strong>Nutzerdaten</strong>: Favoriten, Feedback zu Übungen („hat gewirkt"), Tagespläne und Kurspläne. <strong>In Tagesplänen können Vornamen von Kindern stehen, wenn du sie einträgst.</strong> Diese Daten sind privat pro Konto (Row Level Security), für andere Nutzer nicht sichtbar und werden nicht zu Werbe- oder Analysezwecken verwendet.</li>
+    </ul>
+    <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Ohne Konto bleiben alle Daten ausschließlich auf dem Gerät.</p>
+
+    <h3>e) Nutzungszähler</h3>
+    <p>Zum Schutz vor Missbrauch zählen wir die Anzahl der KI-Anfragen pro Tag – pro Konto bzw., ohne Anmeldung, pro IP-Adresse. Gespeichert wird nur ein Zähler (Kennung + Datum + Anzahl), keine Inhalte. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Kostenschutz, Missbrauchsabwehr).</p>
+
+    <h3>f) Absturzberichte (falls aktiviert)</h3>
+    <p>Zur Stabilität der App können Absturz- und Fehlerberichte (Gerätetyp, OS-Version, Fehlerort im Code) über den Dienst Sentry verarbeitet werden. Es werden keine Namen, E-Mail-Adressen, Beschreibungstexte oder Transkripte übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (stabiler Betrieb).</p>
+
+    <h2>4. Empfänger und Drittlandtransfer</h2>
+    <table>
+      <thead>
+        <tr><th>Empfänger</th><th>Zweck</th><th>Region / Absicherung</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Supabase</td><td>Login, Nutzerdaten-Sync, Edge-Funktionen, Versand der Login-Mails</td><td>Serverregion gemäß Projekteinstellung; Auftragsverarbeitungsvertrag (DPA)</td></tr>
+        <tr><td>Anthropic PBC</td><td>KI-Auswertung der Beschreibung</td><td>USA; DPA mit Standardvertragsklauseln</td></tr>
+        <tr><td>Apple / Google</td><td>Spracherkennung des Betriebssystems</td><td>USA; Anbieter-eigene Bedingungen (EU-US Data Privacy Framework)</td></tr>
+        <tr><td>Sentry</td><td>Absturzberichte (falls aktiv)</td><td>EU/USA; DPA mit Standardvertragsklauseln</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Speicherdauer</h2>
+    <ul>
+      <li>Nutzerdaten (Favoriten, Pläne): bis zur Löschung des Kontos.</li>
+      <li>Nutzungszähler: enthält nur Kennung, Datum und Anzahl – keine Inhalte.</li>
+      <li>Lokale Daten: bis du die App löschst oder dich abmeldest (bei Abmeldung werden die Kontodaten vom Gerät entfernt).</li>
+      <li>Beschreibungstexte: werden serverseitig nicht gespeichert.</li>
+    </ul>
+
+    <h2>6. Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Wende dich an die oben genannte E-Mail-Adresse. Kontolöschung: direkt in der App unter <em>Konto → „Konto löschen"</em> (löscht Konto, Nutzerdaten und Einreichungen dauerhaft).</p>
+
+    <h2>7. Hinweise für Skilehrer (Daten Dritter)</h2>
+    <p>Du bist selbst dafür verantwortlich, welche Angaben über deine Schüler du in die App einträgst. Empfehlung: nur Vornamen oder Kürzel verwenden, keine Nachnamen, keine Gesundheitsdaten, keine Fotos oder Videos (die App bietet bewusst keine Video-Funktion).</p>
+
+    <p class="note">Stand: November 2026. Bei Fragen zum Datenschutz: florian.mathias@rianthis.de</p>
+    <p><a href="index.html">← Zurück zur Startseite</a></p>
   </main>
+
   <footer class="wrap">
     <a href="datenschutz.html">Datenschutz</a>
     <a href="impressum.html">Impressum</a>
-    <span class="small">© Pistencoach · RIANTHIS</span>
+    <span class="small">Pistencoach · Florian Mathias</span>
   </footer>
 </body>
 </html>
